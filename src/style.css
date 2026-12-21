@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #e9efec; color: #132f2c; }
+header { display: flex; justify-content: space-between; padding: 8px 16px; background: #132f2c; }
+header .link { color: #fff; }
+main { padding: 16px; }
+input, select, textarea, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #9db3ac; }
+input, textarea { min-width: 0; width: 100%; }
+button { background: #0f6b5c; color: #fff; border: 0; cursor: pointer; white-space: nowrap; }
+.link { background: none; color: #0f6b5c; padding: 6px; text-decoration: underline; }
+.row { display: flex; gap: 8px; max-width: 520px; align-items: center; }
+.between { justify-content: space-between; }
+.auth, .modal { display: grid; gap: 10px; width: min(380px, 100% - 32px); }
+.auth { margin: 12vh auto; }
+.boards, .columns { display: flex; gap: 14px; margin-top: 16px; align-items: flex-start; }
+.boards { flex-wrap: wrap; }
+.boards article { width: 220px; background: #fff; border-radius: 10px; padding: 8px; }
+.open { display: block; width: 100%; height: 80px; font-size: 1.2rem; white-space: normal; }
+.columns { overflow-x: auto; padding-bottom: 16px; }
+section, .add-list { flex: 0 0 280px; background: #d3e0db; border-radius: 10px; padding: 10px; }
+.add-list { display: grid; gap: 8px; }
+h2 { font-size: 1.1rem; margin: 4px 0; overflow-wrap: anywhere; }
+ul { list-style: none; margin: 8px 0; padding: 0; min-height: 48px; }
+li { background: #fff; padding: 10px; margin-bottom: 8px; border-radius: 6px; border-left: 5px solid #d9a21b; overflow-wrap: anywhere; }
+li.low { border-color: #4a90a4; }
+li.high { border-color: #c2395a; }
+small { display: block; opacity: .65; }
+.overlay { position: fixed; inset: 0; background: #0008; display: grid; place-items: center; z-index: 10; }
+.modal { background: #fff; padding: 20px; border-radius: 12px; }
+@media (max-width: 640px) {
+  .columns { flex-direction: column; align-items: stretch; }
+  section, .add-list { flex: none; }
+}
