@@ -74,5 +74,6 @@ small { display: block; color: #626f86; font-size: .75rem; margin-top: 2px; }
 @media (max-width: 640px) {
   .columns { flex-direction: column; align-items: stretch; overflow-x: visible; }
   section, .add-list { flex: none; }
-  .row { max-width: none; }
+  .row { max-width: none; flex-wrap: wrap; }
+  .row input { flex: 1 1 140px; }
 }
