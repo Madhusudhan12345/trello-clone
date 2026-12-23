@@ -1,0 +1,55 @@
+body[data-theme='light'] { background: #f4f5f7; color: #172b4d; }
+
+.topnav { display: flex; align-items: center; gap: 16px; padding: 10px 6vw; background: #fff; box-shadow: 0 1px 4px rgba(9, 30, 66, .15); }
+.topnav .brand { color: #172b4d; }
+.topnav .logo { background: #0c66e4; color: #fff; }
+.topnav .menu { display: flex; gap: 8px; margin-right: auto; margin-left: 16px; }
+.topnav .menu button { background: none; color: #172b4d; font-weight: 400; padding: 8px 10px; }
+.topnav .menu button:hover { background: #f1f2f4; }
+.topnav .btn-ghost { background: none; color: #172b4d; font-weight: 600; padding: 8px 12px; }
+.topnav .btn-ghost:hover { background: #f1f2f4; }
+.topnav .btn-main { background: #0c66e4; color: #fff; padding: 12px 18px; border-radius: 3px; }
+
+.land { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 6vh 6vw; }
+.land h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.1; color: #091e42; margin: 0 0 16px; }
+.lead { font-size: 1.15rem; color: #344563; max-width: 520px; line-height: 1.5; }
+.signup { display: grid; gap: 10px; max-width: 420px; margin-top: 22px; }
+.signup input { background: #fff; padding: 14px; border: 1px solid #c1c7d0; border-radius: 3px; }
+.signup .cta { background: #0c66e4; color: #fff; padding: 14px; font-size: 1rem; border-radius: 3px; }
+.signup .toggle { justify-self: start; }
+.signup [role='alert'] { color: #c9372c; margin: 0; }
+
+.stage { position: relative; display: grid; place-items: center; min-height: 540px; background: #eceef2; border-radius: 8px; overflow: hidden; }
+.shape { position: absolute; bottom: 0; }
+.shape.orange { left: 0; width: 190px; height: 150px; background: #ffab00; clip-path: polygon(0 100%, 60% 0, 100% 100%); }
+.shape.purple { left: 90px; width: 280px; height: 270px; background: #a259ff; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+
+.phone { position: relative; z-index: 1; width: 260px; height: 500px; padding: 8px; background: #111; border-radius: 36px; box-shadow: 0 20px 40px rgba(9, 30, 66, .35); }
+.notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 80px; height: 20px; background: #000; border-radius: 12px; z-index: 2; }
+.screen { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: 28px; overflow: hidden; }
+.status { display: flex; justify-content: space-between; padding: 12px 20px 4px; font-size: .7rem; font-weight: 700; }
+.screen h3 { margin: 8px 16px; font-size: 1.15rem; }
+.board-area { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #0c66e4; overflow: hidden; }
+.mini-list { display: grid; gap: 6px; padding: 8px; background: #f1f2f4; border-radius: 8px; font-size: .75rem; }
+.mc { padding: 6px 8px; background: #fff; border-radius: 6px; box-shadow: 0 1px 1px rgba(9, 30, 66, .25); }
+.lb { display: inline-block; width: 26px; height: 6px; margin-right: 6px; vertical-align: middle; border-radius: 3px; }
+.lb.high { background: #f87168; }
+.lb.medium { background: #f5cd47; }
+.lb.low { background: #4bce97; }
+.addcard { margin-top: auto; padding: 8px; background: #fff; color: #626f86; border-radius: 6px; font-size: .75rem; }
+.tabbar { display: flex; justify-content: space-around; padding: 8px 4px 14px; font-size: .6rem; text-align: center; color: #44546f; background: #fff; }
+
+.feats { max-width: 1100px; margin: 0 auto; padding: 20px 6vw 60px; }
+.feats h2 { color: #091e42; font-size: 1.8rem; text-align: center; margin: 0 0 20px; }
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat { padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(9, 30, 66, .25); }
+.feat h3 { margin: 0 0 6px; color: #0c66e4; }
+.feat p { margin: 0; color: #344563; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .land { grid-template-columns: 1fr; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .topnav .menu { display: none; }
+  .topnav .btn-ghost { margin-left: auto; }
+  .topnav .btn-main { padding: 10px 12px; font-size: .85rem; }
+}
