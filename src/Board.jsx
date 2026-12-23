@@ -7,6 +7,8 @@ export default function Board({ board }) {
   const [search, setSearch] = useState('')
   const [priority, setPriority] = useState('')
   const [editing, setEditing] = useState(null)
+  const [adding, setAdding] = useState(null)      // id of the list whose card form is open
+  const [addingList, setAddingList] = useState(false)
   const filtering = search !== '' || priority !== ''
 
   const load = async () => {
@@ -38,6 +40,10 @@ export default function Board({ board }) {
     save(supabase.from('cards').update(values).eq('id', editing.id))
     setEditing(null)
   }
+  function removeList(list) {
+    if (confirm(`Delete list "${list.title}" and its cards?`))
+      save(supabase.from('lists').delete().eq('id', list.id))
+  }
 
   function onDragEnd({ source, destination, draggableId }) {
     if (!destination) return
@@ -61,8 +67,8 @@ export default function Board({ board }) {
 
   return (
     <main>
-      <h1>{board.title}</h1>
-      <div className="row">
+      <div className="boardbar">
+        <h1>{board.title}</h1>
         <input type="search" placeholder="Search cards" value={search} onChange={e => setSearch(e.target.value)} />
         <select value={priority} onChange={e => setPriority(e.target.value)} aria-label="Filter by priority">
           <option value="">All priorities</option>
@@ -77,10 +83,9 @@ export default function Board({ board }) {
         <div className="columns">
           {lists.map(list => (
             <section key={list.id}>
-              <div className="row between">
+              <div className="listhead">
                 <h2>{list.title}</h2>
-                <button className="link" onClick={() => confirm(`Delete list "${list.title}"?`) &&
-                  save(supabase.from('lists').delete().eq('id', list.id))}>Delete</button>
+                <button className="menu" title="Delete list" aria-label="Delete list" onClick={() => removeList(list)}>⋯</button>
               </div>
               <Droppable droppableId={list.id}>
                 {p => (
@@ -89,10 +94,11 @@ export default function Board({ board }) {
                       <Draggable key={c.id} draggableId={c.id} index={i} isDragDisabled={filtering}>
                         {d => (
                           <li ref={d.innerRef} {...d.draggableProps} {...d.dragHandleProps}
-                              className={c.priority} onClick={() => setEditing(c)}
+                              onClick={() => setEditing(c)}
                               onKeyDown={e => e.key === 'Enter' && setEditing(c)}>
-                            {c.title}
-                            <small>{c.priority} priority</small>
+                            <span className={`label ${c.priority}`}>{c.priority}</span>
+                            <span className="title">{c.title}</span>
+                            {c.description && <small>≡ Has description</small>}
                           </li>
                         )}
                       </Draggable>
@@ -101,16 +107,31 @@ export default function Board({ board }) {
                   </ul>
                 )}
               </Droppable>
-              <form className="row" onSubmit={e => addCard(e, list)}>
-                <input name="title" placeholder="New card" required />
-                <button>Add</button>
-              </form>
+              {adding === list.id ? (
+                <form className="composer" onSubmit={e => addCard(e, list)}>
+                  <input name="title" placeholder="Enter a title for this card" autoFocus required />
+                  <div className="row">
+                    <button>Add card</button>
+                    <button type="button" className="link" onClick={() => setAdding(null)}>✕</button>
+                  </div>
+                </form>
+              ) : (
+                <button className="ghost" onClick={() => setAdding(list.id)}>+ Add a card</button>
+              )}
             </section>
           ))}
-          <form className="add-list" onSubmit={addList}>
-            <input name="title" placeholder="New list (e.g. To do)" required />
-            <button>Add list</button>
-          </form>
+
+          {addingList ? (
+            <form className="add-list" onSubmit={addList}>
+              <input name="title" placeholder="Enter list title" autoFocus required />
+              <div className="row">
+                <button>Add list</button>
+                <button type="button" className="link light" onClick={() => setAddingList(false)}>✕</button>
+              </div>
+            </form>
+          ) : (
+            <button className="ghost add-list-btn" onClick={() => setAddingList(true)}>+ Add another list</button>
+          )}
         </div>
       </DragDropContext>
 
