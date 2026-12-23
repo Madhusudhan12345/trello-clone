@@ -2,6 +2,9 @@ create table boards (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
   title text not null,
+  color text not null default 'blue',
+  starred boolean not null default false,
+  last_opened timestamptz,
   created_at timestamptz default now()
 );
 create table lists (
@@ -37,3 +40,5 @@ create policy own_cards on cards for all to authenticated
     (select 1 from lists l where l.id = list_id and l.user_id = auth.uid()));
 
 grant select, insert, update, delete on boards, lists, cards to authenticated;
+
+notify pgrst, 'reload schema';
